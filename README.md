@@ -14,7 +14,7 @@ and keeps doing so as guests start and stop. Your physical network does not see 
 
 ## Install
 
-On each Proxmox VE node, as root:
+On each node, as root. It needs Proxmox VE 8 or newer:
 
 ```console
 apt install git

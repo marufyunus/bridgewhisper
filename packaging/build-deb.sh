@@ -17,7 +17,7 @@ Package: bridgewhisper
 Version: $version
 Architecture: all
 Maintainer: Maruf Yunus <marufyunus@users.noreply.github.com>
-Depends: python3 (>= 3.9), nftables
+Depends: python3 (>= 3.11), nftables
 Section: net
 Priority: optional
 Homepage: https://github.com/marufyunus/bridgewhisper
