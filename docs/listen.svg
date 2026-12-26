@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="452" height="284" viewBox="0 0 452 284" role="img" aria-label="bridgewhisper listen vmbr1000">
+<rect width="452" height="284" rx="10" fill="#0d1117"/>
+<circle cx="22" cy="20" r="6" fill="#ff5f56"/><circle cx="42" cy="20" r="6" fill="#ffbd2e"/><circle cx="62" cy="20" r="6" fill="#27c93f"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#e6edf3" xml:space="preserve">
+<text x="24.0" y="56" textLength="8.4" font-weight="700" fill="#7ee787">$</text>
+<text x="40.9" y="56" textLength="244.5">bridgewhisper listen vmbr1000</text>
+<text x="24.0" y="96" textLength="328.8">Listening on vmbr1000 for 35 seconds...</text>
+<text x="24.0" y="136" textLength="134.9">101 (leaf1) net1</text>
+<text x="40.9" y="156" textLength="33.7">LACP</text>
+<text x="91.4" y="156" textLength="337.2">system bc:24:11:00:00:01 key 9 (bundled)</text>
+<text x="40.9" y="176" textLength="33.7">LLDP</text>
+<text x="91.4" y="176" textLength="118.0">leaf1 et-0/0/1</text>
+<text x="24.0" y="216" textLength="134.9">102 (leaf2) net1</text>
+<text x="40.9" y="236" textLength="33.7">LACP</text>
+<text x="91.4" y="236" textLength="337.2">system bc:24:11:00:00:02 key 9 (bundled)</text>
+<text x="40.9" y="256" textLength="33.7">LLDP</text>
+<text x="91.4" y="256" textLength="118.0">leaf2 et-0/0/1</text>
+</g></svg>

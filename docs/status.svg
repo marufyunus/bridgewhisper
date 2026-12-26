@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="553" height="344" viewBox="0 0 553 344" role="img" aria-label="bridgewhisper status">
+<rect width="553" height="344" rx="10" fill="#0d1117"/>
+<circle cx="22" cy="20" r="6" fill="#ff5f56"/><circle cx="42" cy="20" r="6" fill="#ffbd2e"/><circle cx="62" cy="20" r="6" fill="#27c93f"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#e6edf3" xml:space="preserve">
+<text x="24.0" y="56" textLength="8.4" font-weight="700" fill="#7ee787">$</text>
+<text x="40.9" y="56" textLength="168.6">bridgewhisper status</text>
+<text x="24.0" y="96" textLength="505.8">vmbr0: off by default, turn it on in /etc/bridgewhisper.conf</text>
+<text x="40.9" y="116" textLength="118.0">103 (web) net0</text>
+<text x="319.1" y="116" textLength="67.4">tap103i0</text>
+<text x="24.0" y="136" textLength="151.7">vmbr1: LACP + LLDP</text>
+<text x="40.9" y="156" textLength="177.0">uplink eno2: shielded</text>
+<text x="40.9" y="176" textLength="109.6">104 (db) net0</text>
+<text x="319.1" y="176" textLength="75.9">fwpr104p0</text>
+<text x="445.5" y="176" textLength="16.9">ok</text>
+<text x="40.9" y="196" textLength="118.0">103 (web) net1</text>
+<text x="319.1" y="196" textLength="67.4">tap103i1</text>
+<text x="445.5" y="196" textLength="16.9">ok</text>
+<text x="24.0" y="216" textLength="177.0">vmbr1000: LACP + LLDP</text>
+<text x="40.9" y="236" textLength="134.9">101 (leaf1) net1</text>
+<text x="319.1" y="236" textLength="67.4">tap101i1</text>
+<text x="445.5" y="236" textLength="16.9">ok</text>
+<text x="40.9" y="256" textLength="134.9">102 (leaf2) net1</text>
+<text x="319.1" y="256" textLength="67.4">tap102i1</text>
+<text x="445.5" y="256" textLength="16.9">ok</text>
+<text x="24.0" y="276" textLength="177.0">vmbr1001: LACP + LLDP</text>
+<text x="40.9" y="296" textLength="134.9">101 (leaf1) net2</text>
+<text x="319.1" y="296" textLength="67.4">tap101i2</text>
+<text x="445.5" y="296" textLength="16.9">ok</text>
+<text x="40.9" y="316" textLength="134.9">102 (leaf2) net2</text>
+<text x="319.1" y="316" textLength="67.4">tap102i2</text>
+<text x="445.5" y="316" textLength="16.9">ok</text>
+</g></svg>
