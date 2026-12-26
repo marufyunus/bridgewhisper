@@ -98,9 +98,10 @@ one-time script does not last.
 bridgewhisper listens for new ports and sets the mask on each one. When the Proxmox firewall is
 on, a guest sits behind a second small bridge, so it sets the ports there too.
 
-If a bridge also has a physical port, a small nftables table drops these frames there. The table is
-separate from the Proxmox firewall's rules. The host's own LLDP and LACP are not affected. If the
-table cannot be loaded, bridges with a physical port stay closed.
+A small nftables table makes sure that these frames only ever go from one guest to another, and not
+out of a physical port. A physical port that you add later is covered from the first moment. The
+table is separate from the Proxmox firewall's rules, and does not affect the host's own LLDP and
+LACP. If it cannot be loaded, bridges with a physical port stay closed.
 
 ## Status
 

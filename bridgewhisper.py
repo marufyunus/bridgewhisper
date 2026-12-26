@@ -48,7 +48,6 @@ PROTOCOLS = {"stp": 1 << 0, "lacp": 1 << 2, "dot1x": 1 << 3, "lldp": 1 << 14}
 GUEST_PORT = re.compile(r"^(?:tap|veth)(\d+)i(\d+)$")
 FIREWALL_PORT = re.compile(r"^fwpr(\d+)p(\d+)$")
 FIREWALL_BRIDGE = re.compile(r"^fwbr\d+i\d+$")
-SAFE_NAME = re.compile(r"^[A-Za-z0-9_.:@-]+$")
 
 
 class Problem(Exception):
@@ -206,28 +205,30 @@ def _write_mask(port: str, mask: int) -> None:
 
 
 def shield_rules(found: Iterable[Bridge], policy: Policy) -> str:
-    """nftables rules that stop guest frames at the uplinks. Empty if none are needed.
+    """nftables rules that let guest frames go to guests only. Empty if none are needed.
 
-    The rules sit in the bridge's forwarding path, so they never see frames that the
-    host itself sends, such as its own LLDP or the LACP of a bonded uplink.
+    Each rule names the guest ports and not the uplinks. A port that joins a running
+    bridge is therefore covered from the start, before this program has seen it.
+
+    The rules sit in the bridge's forwarding path and match frames that come from
+    guests. They never touch what the host itself sends, such as its own LLDP or the
+    LACP of a bonded uplink.
     """
     lines = []
     for bridge in found:
         rule = policy.rule(bridge)
-        if not (bridge.guests and bridge.uplinks) or rule.open_uplinks:
+        if not bridge.guests or rule.open_uplinks:
             continue
         # Leave alone what the administrator already lets through this bridge.
         allowed = _number(NET / bridge.name / "bridge" / "group_fwd_mask")
         fresh = [p for p in rule.protocols if p != "stp" and not PROTOCOLS[p] & allowed]
         if not fresh:
             continue
-        if not all(SAFE_NAME.match(name) for name in bridge.uplinks):
-            raise Problem(f"{bridge.name} has an uplink with an unusual name")
         digits = [PROTOCOLS[p].bit_length() - 1 for p in fresh]
         macs = ", ".join(f"01:80:c2:00:00:{digit:02x}" for digit in digits)
-        names = ", ".join(f'"{name}"' for name in bridge.uplinks)
+        names = ", ".join(f'"{name}"' for name in bridge.guests)
         lines.append(
-            f"iifname != {{ {names} }} oifname {{ {names} }} ether daddr {{ {macs} }} drop"
+            f"iifname {{ {names} }} oifname != {{ {names} }} ether daddr {{ {macs} }} drop"
         )
     if not lines:
         return ""

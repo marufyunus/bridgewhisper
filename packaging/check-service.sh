@@ -21,7 +21,7 @@ done
 systemctl --no-pager status bridgewhisper.service || true
 [ "$(mask)" = 0x4004 ] || { echo "the service did not set the mask: $(mask)" >&2; exit 1; }
 
-nft list table bridge bridgewhisper | grep -q uplink9 || { echo "no shield" >&2; exit 1; }
+nft list table bridge bridgewhisper | grep -q tap9901i0 || { echo "no shield" >&2; exit 1; }
 
 systemctl stop bridgewhisper.service
 bridgewhisper off

@@ -202,6 +202,18 @@ def uplink_is_shielded():
     assert "shielded" in tool("status")
 
 
+def uplink_added_later_is_shielded_at_once():
+    bridge("vmbr1")
+    a, b = guest(101, 0, "vmbr1"), guest(102, 0, "vmbr1", firewall=True)
+    tool("apply")
+    veth("eno1", "switch")
+    plug("eno1", "vmbr1")  # and nobody runs the tool again
+    for proto in (LLDP, LACP):
+        assert not passes(a, "switch", proto) and not passes(b, "switch", proto)
+        assert not passes("switch", a, proto)
+        assert passes(a, b, proto)
+
+
 def ordinary_traffic_still_crosses_the_uplink():
     a, _ = with_uplink()
     tool("apply")
@@ -331,6 +343,7 @@ def listen_identifies_the_sender():
 SCENARIOS = {f.__name__: f for f in (
     pair_forwards_both_ways_and_off_restores, firewall_bridges_are_crossed,
     many_guests_on_one_bridge, every_bridge_at_once, uplink_is_shielded,
+    uplink_added_later_is_shielded_at_once,
     ordinary_traffic_still_crosses_the_uplink, uplink_can_be_opened_per_bridge,
     no_shield_means_closed, lost_shield_is_restored, one_bridge_can_be_excluded,
     vmbr0_is_off_until_named,

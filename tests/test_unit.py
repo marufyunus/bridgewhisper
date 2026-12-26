@@ -38,17 +38,20 @@ def test_named_bridge_inherits_what_it_does_not_set(tmp_path):
     assert policy.rule(make(name="vmbr5")) == bw.Rule(("lldp",), False)
 
 
-def test_shield_covers_only_what_needs_it():
-    assert bw.shield_rules([make(2)], bw.Policy()) == ""
-    assert bw.shield_rules([make(0, ["eno1"])], bw.Policy()) == ""
-    text = bw.shield_rules([make(2, ["bond0", "eno3.50"])], bw.Policy())
-    assert 'oifname { "bond0", "eno3.50" }' in text
+def test_shield_lets_frames_go_to_guests_only():
+    text = bw.shield_rules([make(2, ["eno1"])], bw.Policy())
+    guests = '{ "tap100i0", "tap101i0" }'
+    assert f"iifname {guests} oifname != {guests}" in text
     assert "{ 01:80:c2:00:00:02, 01:80:c2:00:00:0e } drop" in text
 
 
-def test_shield_refuses_names_it_cannot_quote():
-    with pytest.raises(bw.Problem):
-        bw.shield_rules([make(2, ['x" drop'])], bw.Policy())
+def test_shield_does_not_wait_for_an_uplink():
+    assert bw.shield_rules([make(2)], bw.Policy()) != ""
+
+
+def test_no_shield_where_nothing_is_forwarded():
+    assert bw.shield_rules([make(0, ["eno1"])], bw.Policy()) == ""
+    assert bw.shield_rules([make(2)], bw.Policy(bw.Rule(()))) == ""
 
 
 def test_shield_keeps_what_the_administrator_allowed(tmp_path, monkeypatch):
