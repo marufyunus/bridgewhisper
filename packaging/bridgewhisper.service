@@ -1,0 +1,24 @@
+[Unit]
+Description=Forward LACP and LLDP between Proxmox VE guests
+Documentation=https://github.com/marufyunus/bridgewhisper
+After=network.target
+Before=pve-guests.service
+
+[Service]
+ExecStart=/usr/sbin/bridgewhisper run
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=bridgewhisper
+RuntimeDirectoryPreserve=yes
+
+# It only needs to change bridge ports.
+CapabilityBoundingSet=CAP_NET_ADMIN
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_NETLINK AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
