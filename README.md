@@ -103,15 +103,10 @@ out of a physical port. A physical port that you add later is covered from the f
 table is separate from the Proxmox firewall's rules, and does not affect the host's own LLDP and
 LACP. If it cannot be loaded, bridges with a physical port stay closed.
 
-## Status
+## Scope
 
-This is an early release. The tests send real LACP and LLDP frames through real kernel bridges
-laid out the way Proxmox VE does it, with and without the firewall, and check that nothing
-reaches the physical side. It has not yet been tested on
-a wide range of Proxmox VE nodes, or with every virtual switch. Reports are very welcome.
-
-It covers Linux bridges on one node. For guests on different nodes, and for Open vSwitch, see
-[troubleshooting](docs/troubleshooting.md).
+bridgewhisper covers Linux bridges on one node. For guests on different nodes, and for Open vSwitch,
+see [troubleshooting](docs/troubleshooting.md). Issues and pull requests are welcome.
 
 ## License
 
