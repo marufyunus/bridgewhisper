@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install pytest ruff mypy
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+      - name: Tests, including real kernel bridges
+        run: sudo env REQUIRE_KERNEL_TESTS=1 "$(which python)" -m pytest
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck install.sh packaging/build-deb.sh packaging/check-service.sh
+      - run: packaging/build-deb.sh
+      - name: The Debian package works as a real service
+        run: |
+          sudo dpkg -i dist/*.deb
+          sudo packaging/check-service.sh
+          sudo dpkg -r bridgewhisper
+      - name: The installer works as a real service
+        run: |
+          sudo ./install.sh
+          sudo packaging/check-service.sh
+          sudo ./install.sh --uninstall
+      - uses: actions/upload-artifact@v4
+        with:
+          name: debian-package
+          path: dist/*.deb
